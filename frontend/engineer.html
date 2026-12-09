@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineer Form</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo-section">
+    <img src="assets/cris-logo.png" alt="CRIS Logo" class="logo">
+    <h2>CRIS Portal</h2>
+</div>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html">Create Form</a>
+        <a href="forms.html">Form History</a>
+        <a href="engineer.html">Engineer Form</a>
+        <a href="tools.html">Tools</a>
+        <a href="zones.html">Zones</a>
+        <a href="workshops.html">Workshops</a>
+        <a href="responses.html">Responses</a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <h1 id="formTitle">Loading Form...</h1>
+
+            <p id="formDescription">
+                Workshop tool requirement submission form
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Workshop Information</h2>
+
+            <label>Zone</label>
+            <select id="zoneSelect"></select>
+
+            <label>Workshop</label>
+            <select id="workshopSelect"></select>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Submit Tool Requirements</h2>
+
+            <form id="dynamicForm"></form>
+
+            <button
+                type="button"
+                class="btn"
+                onclick="submitForm()">
+
+                Submit Requirements
+
+            </button>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/engineer.js"></script>
+
+</body>
+
+</html>

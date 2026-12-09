@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIS Login</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+
+<div class="logo-section" style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 12px;
+">
+
+    <img
+        src="./assets/railway_logo.png"
+        alt="CRIS and Indian Railways Logo"
+        class="login-logo"
+        style="
+            display: block;
+            width: 410px;
+            max-width: 100%;
+            height: 195px;
+            object-fit: contain;
+        ">
+
+    <h2 style="
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        font-size: 25px;
+        color: #073568;
+        line-height: 1.3;
+    ">CRIS Portal</h2>
+
+</div>
+
+
+            <h3>Railway Tool Requirement Management System</h3>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Username">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password">
+
+            <button onclick="login()">Login</button>
+
+            <div class="demo-users">
+                <p>
+                    <strong>Admin:</strong>
+                    admin / admin123
+                </p>
+
+                <p>
+                    <strong>Engineer:</strong>
+                    engineer / engineer123
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="./js/login.js"></script>
+
+</body>
+</html>

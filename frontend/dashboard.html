@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIS Railway Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-section">
+    <img src="assets/cris-logo.png" alt="CRIS Logo" class="logo">
+    <h2>CRIS Portal</h2>
+</div>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html">Create Form</a>
+        <a href="engineer.html">Engineer Form</a>
+        <a href="tools.html">Tools</a>
+        <a href="zones.html">Zones</a>
+        <a href="workshops.html">Workshops</a>
+        <a href="responses.html">Responses</a>
+        <a href="forms.html">Form History</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h1>Railway Tool Requirement Dashboard</h1>
+            <p>CRIS Dynamic Railway Form System</p>
+        </div>
+
+        <section class="grid">
+
+            <div class="card stat">
+                <h3>Total Zones</h3>
+                <h2 id="totalZones">0</h2>
+            </div>
+
+            <div class="card stat">
+                <h3>Total Workshops</h3>
+                <h2 id="totalWorkshops">0</h2>
+            </div>
+
+            <div class="card stat">
+                <h3>Total Tools</h3>
+                <h2 id="totalTools">0</h2>
+            </div>
+
+            <div class="card stat">
+                <h3>Total Forms</h3>
+                <h2 id="totalForms">0</h2>
+            </div>
+
+            <div class="card stat">
+                <h3>Total Responses</h3>
+                <h2 id="totalResponses">0</h2>
+            </div>
+
+        </section>
+
+        <section class="chart-grid">
+
+            <div class="card">
+                <h2>Tool Demand by Category</h2>
+
+                <div class="chart-box">
+                    <canvas id="toolChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Zone-wise Requests</h2>
+
+                <div class="chart-box small-chart">
+                    <canvas id="zoneChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

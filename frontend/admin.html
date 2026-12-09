@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIS Form Builder</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-section">
+    <img src="assets/cris-logo.png" alt="CRIS Logo" class="logo">
+    <h2>CRIS Portal</h2>
+</div>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html">Create Form</a>
+        <a href="engineer.html">Engineer Form</a>
+        <a href="tools.html">Tools</a>
+        <a href="zones.html">Zones</a>
+        <a href="workshops.html">Workshops</a>
+        <a href="responses.html">Responses</a>
+        <a href="forms.html">Form History</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h1>Create Railway Form</h1>
+            <p>Create dynamic railway tool requirement forms for workshops</p>
+        </div>
+
+        <div class="card">
+
+            <label>Zone</label>
+            <select id="zoneSelect"></select>
+
+            <label>Form Title</label>
+            <input type="text" id="title" placeholder="Enter form title">
+
+        </div>
+
+        <div class="card">
+
+            <h2>Select Tools</h2>
+            <p>Select railway tools to include in this dynamic form.</p>
+
+            <div id="toolList" class="tool-grid"></div>
+
+            <button onclick="createForm()">
+                Create Form
+            </button>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>
