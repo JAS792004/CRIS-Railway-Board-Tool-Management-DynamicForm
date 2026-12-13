@@ -1,4 +1,6 @@
 
+/* GLOBAL STYLES */
+
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +13,9 @@ body {
     color: #1f2937;
 }
 
-/* DASHBOARD LAYOUT */
+/* =====================================
+   DASHBOARD LAYOUT
+===================================== */
 
 .layout {
     display: flex;
@@ -93,7 +97,9 @@ body {
     margin-top: 10px;
 }
 
-/* CHARTS */
+/* =====================================
+   CHARTS
+===================================== */
 
 .chart-grid {
     display: grid;
@@ -116,7 +122,9 @@ body {
     max-height: 280px !important;
 }
 
-/* FORMS AND TABLES */
+/* =====================================
+   FORMS AND TABLES
+===================================== */
 
 input,
 select {
@@ -157,114 +165,260 @@ td {
     border: 1px solid #e5e7eb;
 }
 
-/* LOGIN PAGE */
+/* =====================================
+   LOGIN PAGE ONLY
+===================================== */
 
-.login-container {
+/* Login page background */
+
+body.login-page {
+    min-height: 100vh;
+    background: transparent !important;
+    color: #1f2937;
+    overflow-x: hidden;
+}
+
+/* Background slideshow */
+
+.login-page .background-slideshow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #073568;
+}
+
+.login-page .background-slideshow img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.login-page .background-slideshow img.active {
+    opacity: 1;
+}
+
+/* Background overlay */
+
+.login-page .background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 20, 45, 0.30);
+    pointer-events: none;
+}
+
+/* Navigation bar */
+
+.login-page .top-navbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0, 25, 55, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 2;
+}
+
+.login-page .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-page .navbar-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 3px;
+}
+
+.login-page .navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.login-page .navbar-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.login-page .navbar-links a:hover,
+.login-page .navbar-links a.active {
+    color: #ffd166;
+}
+
+.login-page .navbar-links .nav-login {
+    background: white;
+    color: #073568;
+    padding: 11px 23px;
+    border-radius: 6px;
+}
+
+.login-page .navbar-links .nav-login:hover {
+    background: #ffd166;
+    color: #073568;
+}
+
+/* Login container */
+
+.login-page .login-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    min-height: calc(100vh - 76px);
     width: 100%;
-    padding: 25px;
-    background: linear-gradient(135deg, #003366, #005fa3, #0084d6);
+    padding: 35px 20px;
+    background: transparent !important;
+    position: relative;
+    z-index: 2;
 }
 
-.login-card {
-    background: white;
-    padding: 35px 40px;
-    width: 520px;
+/* Login card */
+
+.login-page .login-card {
+    background: rgba(255, 255, 255, 0.97);
+    padding: 38px 42px;
+    width: 560px;
     max-width: 100%;
     border-radius: 18px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
     text-align: center;
+    position: relative;
+    z-index: 2;
 }
 
-/* CRIS LOGO */
+/* CRIS logo section */
 
-.logo-section {
+.login-page .logo-section {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     width: 100%;
-    margin-bottom: 15px;
+    gap: 12px;
+    margin-bottom: 18px;
 }
 
-.login-logo {
-    width: 380px !important;
-    max-width: 100% !important;
-    height: auto !important;
-    object-fit: contain;
+.login-page .login-logo {
     display: block;
+    width: 410px;
+    max-width: 100%;
+    height: 195px;
+    object-fit: contain;
     margin: 0 auto;
 }
 
-/* LOGIN HEADINGS */
-
-.logo-section h2 {
-    color: #003366;
+.login-page .logo-section h2 {
+    color: #073568;
     font-size: 26px;
     font-weight: bold;
-    margin-top: 10px;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    line-height: 1.3;
 }
 
-.login-card h3 {
-    color: #444;
+/* Login headings */
+
+.login-page .login-card h3 {
+    color: #333;
     font-size: 17px;
-    margin: 10px 0 30px;
+    margin: 12px 0 32px;
     line-height: 1.5;
 }
 
-/* LOGIN INPUTS */
+/* Login inputs */
 
-.login-card input {
+.login-page .login-card input {
+    display: block;
     width: 100%;
-    padding: 14px;
-    margin-bottom: 15px;
+    padding: 16px;
+    margin: 0 0 18px;
     border: 1px solid #d1d5db;
-    border-radius: 8px;
+    border-radius: 9px;
     font-size: 15px;
     outline: none;
+    background: white;
 }
 
-.login-card input:focus {
-    border-color: #0066b3;
-    box-shadow: 0 0 5px rgba(0, 102, 179, 0.25);
+.login-page .login-card input:focus {
+    border-color: #0876bd;
+    box-shadow: 0 0 0 3px rgba(8, 118, 189, 0.12);
 }
 
-/* LOGIN BUTTON */
+/* Login button */
 
-.login-card button {
+.login-page .login-card button {
+    display: block;
     width: 100%;
-    background: #003366;
+    padding: 16px;
+    background: #073568;
     color: white;
     border: none;
-    padding: 14px;
-    border-radius: 8px;
+    border-radius: 9px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: bold;
     transition: 0.3s;
 }
 
-.login-card button:hover {
-    background: #005fa3;
+.login-page .login-card button:hover {
+    background: #075a9c;
 }
 
-/* DEMO CREDENTIALS */
+/* Demo credentials */
 
-.demo-users {
-    margin-top: 20px;
-    padding: 14px;
-    background: #f0f5fa;
-    border-radius: 8px;
+.login-page .demo-users {
+    margin-top: 22px;
+    padding: 15px;
+    background: #eef3f9;
+    border-radius: 9px;
+    color: #444;
     font-size: 14px;
-    color: #555;
     line-height: 1.8;
 }
 
-/* RESPONSIVE DESIGN */
+.login-page .demo-users p {
+    margin: 6px 0;
+}
+
+/* Login footer */
+
+.login-page .site-footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    padding: 12px;
+    font-size: 12px;
+    background: rgba(0, 25, 55, 0.75);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 900px) {
+
     .sidebar {
         position: static;
         width: 100%;
@@ -284,20 +438,61 @@ td {
     }
 }
 
-@media (max-width: 550px) {
-    .login-container {
+/* Login page tablet and mobile */
+
+@media (max-width: 700px) {
+
+    .login-page .top-navbar {
+        flex-direction: column;
+        gap: 15px;
         padding: 15px;
     }
 
-    .login-card {
-        padding: 30px 22px;
+    .login-page .navbar-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
-    .login-logo {
-        width: 300px !important;
+    .login-page .navbar-links a {
+        font-size: 13px;
     }
 
-    .login-card h3 {
+    .login-page .login-container {
+        min-height: auto;
+        padding: 30px 15px;
+    }
+
+    .login-page .login-card {
+        padding: 28px 22px;
+    }
+
+    .login-page .login-logo {
+        width: 300px;
+        height: 145px;
+    }
+
+    .login-page .login-card h3 {
         font-size: 15px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .login-page .navbar-brand {
+        font-size: 18px;
+    }
+
+    .login-page .navbar-links {
+        gap: 12px;
+    }
+
+    .login-page .login-card {
+        padding: 25px 18px;
+    }
+
+    .login-page .login-logo {
+        width: 260px;
+        height: 125px;
     }
 }
