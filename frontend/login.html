@@ -5,65 +5,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRIS Login</title>
+    <title>CRIS | Railway Tool Requirement Management System</title>
+
     <link rel="stylesheet" href="./css/style.css">
-</head>
 
-<body>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    <div class="login-container">
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+            background: #073568;
+        }
 
-        <div class="login-card">
+        .background-slideshow {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+        }
 
+        .background-slideshow img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
 
-<div class="logo-section" style="
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    gap: 12px;
-">
+        .background-slideshow img.active {
+            opacity: 1;
+        }
 
-    <img
-        src="./assets/railway_logo.png"
-        alt="CRIS and Indian Railways Logo"
-        class="login-logo"
-        style="
+        .background-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                110deg,
+                rgba(0, 25, 55, 0.78),
+                rgba(0, 50, 95, 0.48),
+                rgba(0, 20, 45, 0.72)
+            );
+        }
+
+        .top-navbar {
+            width: 100%;
+            min-height: 76px;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 25, 55, 0.82);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            position: relative;
+            z-index: 10;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .navbar-brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 3px;
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            color: #ffd166;
+        }
+
+        .navbar-links .nav-login {
+            background: #ffffff;
+            color: #073568;
+            padding: 11px 23px;
+            border-radius: 6px;
+        }
+
+        .navbar-links .nav-login:hover {
+            background: #ffd166;
+            color: #073568;
+        }
+
+        .login-container {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 560px;
+            padding: 38px 42px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 18px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .logo-section {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100%;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .login-logo {
             display: block;
             width: 410px;
             max-width: 100%;
             height: 195px;
             object-fit: contain;
-        ">
+        }
 
-    <h2 style="
-        margin: 0;
-        padding: 0;
-        text-align: center;
-        font-size: 25px;
-        color: #073568;
-        line-height: 1.3;
-    ">CRIS Portal</h2>
+        .logo-section h2 {
+            margin: 0;
+            color: #073568;
+            font-size: 26px;
+            line-height: 1.3;
+        }
 
-</div>
+        .login-card h3 {
+            color: #333;
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 12px 0 32px;
+        }
 
+        .login-card input {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 18px;
+            border: 1px solid #d0d7e2;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
 
-            <h3>Railway Tool Requirement Management System</h3>
+        .login-card input:focus {
+            border-color: #0876bd;
+            box-shadow: 0 0 0 3px rgba(8, 118, 189, 0.12);
+        }
+
+        .login-card button {
+            width: 100%;
+            padding: 16px;
+            background: #073568;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-card button:hover {
+            background: #075a9c;
+        }
+
+        .demo-users {
+            margin-top: 22px;
+            padding: 15px;
+            background: #eef3f9;
+            border-radius: 9px;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .demo-users p {
+            margin: 6px 0;
+        }
+
+        .site-footer {
+            text-align: center;
+            color: white;
+            padding: 12px;
+            font-size: 12px;
+            background: rgba(0, 25, 55, 0.75);
+        }
+
+        @media (max-width: 700px) {
+            .top-navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .navbar-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .navbar-links a {
+                font-size: 13px;
+            }
+
+            .login-card {
+                padding: 28px 22px;
+            }
+
+            .login-logo {
+                height: 145px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Image Slideshow -->
+    <div class="background-slideshow">
+        <img src="./assets/1200-630.jpg" class="active" alt="">
+        <img src="./assets/images.jpg" alt="">
+        <img src="./assets/railways.jpg" alt="">
+    </div>
+
+    <div class="background-overlay"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="top-navbar">
+
+        <a href="./login.html" class="navbar-brand">
+            <img src="./assets/railway_logo.png" alt="CRIS">
+            <span>CRIS PORTAL</span>
+        </a>
+
+        <div class="navbar-links">
+            <a href="./index.html">Home</a>
+            <a href="./about.html">About</a>
+            <a href="./services.html">Services</a>
+            <a href="./contact.html">Contact</a>
+            <a href="./login.html" class="nav-login active">Login</a>
+        </div>
+
+    </nav>
+
+    <!-- Login Section -->
+    <main class="login-container" id="login">
+
+        <div class="login-card">
+
+            <div class="logo-section">
+
+                <img
+                    src="./assets/railway_logo.png"
+                    alt="CRIS and Indian Railways Logo"
+                    class="login-logo">
+
+                <h2>CRIS Portal</h2>
+
+            </div>
+
+            <h3>
+                Railway Tool Requirement Management System
+            </h3>
 
             <input
                 type="text"
                 id="username"
-                placeholder="Username">
+                placeholder="Username"
+                autocomplete="username">
 
             <input
                 type="password"
                 id="password"
-                placeholder="Password">
+                placeholder="Password"
+                autocomplete="current-password">
 
             <button onclick="login()">Login</button>
 
             <div class="demo-users">
+
                 <p>
                     <strong>Admin:</strong>
                     admin / admin123
@@ -73,13 +322,37 @@
                     <strong>Engineer:</strong>
                     engineer / engineer123
                 </p>
+
             </div>
 
         </div>
 
-    </div>
+    </main>
+
+    <footer class="site-footer">
+        Centre for Railway Information Systems (CRIS) |
+        Railway Tool Requirement Management System
+    </footer>
 
     <script src="./js/login.js"></script>
+
+    <script>
+        const slides = document.querySelectorAll(
+            ".background-slideshow img"
+        );
+
+        let currentSlide = 0;
+
+        function changeBackground() {
+            slides[currentSlide].classList.remove("active");
+
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+        }
+
+        setInterval(changeBackground, 5000);
+    </script>
 
 </body>
 </html>
